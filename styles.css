@@ -1,0 +1,235 @@
+:root {
+  color-scheme: dark;
+  --bg: #11161f;
+  --panel: #1a2330;
+  --card: #222f40;
+  --text: #f4f8ff;
+  --muted: #a8bbd5;
+  --primary: #64d0ff;
+  --danger: #ff7f7f;
+  --line: #34465f;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #19283f, var(--bg));
+  color: var(--text);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel,
+.card,
+dialog {
+  background: color-mix(in srgb, var(--panel), transparent 15%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.trips-panel {
+  min-height: 80vh;
+}
+
+.trip-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.trip-list button {
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0.7rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.trip-list button.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary) inset;
+}
+
+.itinerary-panel {
+  min-height: 80vh;
+}
+
+.empty-state {
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  min-height: 200px;
+  display: grid;
+  place-content: center;
+}
+
+.trip-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0e1621;
+  color: var(--text);
+  padding: 0.6rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(120deg, #238ad8, #32b8ff);
+  color: white;
+  border: none;
+}
+
+button.danger {
+  background: #5a1f28;
+  border-color: #8f3847;
+}
+
+button.small {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.summary {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.day-group {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.day-items {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.itinerary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: color-mix(in srgb, var(--card), black 7%);
+}
+
+.item-main {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.item-meta,
+.item-notes {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.map-link {
+  color: var(--primary);
+  font-size: 0.87rem;
+  text-decoration: none;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  max-width: 460px;
+  width: min(90vw, 460px);
+}
+
+.dialog-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trips-panel,
+  .itinerary-panel {
+    min-height: auto;
+  }
+}

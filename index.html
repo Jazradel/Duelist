@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrailLog — Wanderlog-style Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>TrailLog</h1>
+        <p>Plan trips, build day-by-day itineraries, and track your travel budget.</p>
+      </div>
+      <button id="new-trip-btn" class="primary">+ New Trip</button>
+    </header>
+
+    <main class="layout">
+      <aside class="panel trips-panel">
+        <h2>Your Trips</h2>
+        <ul id="trip-list" class="trip-list"></ul>
+      </aside>
+
+      <section class="panel itinerary-panel">
+        <div id="trip-empty-state" class="empty-state">
+          Select a trip or create one to get started.
+        </div>
+
+        <div id="trip-content" hidden>
+          <div class="trip-toolbar">
+            <div>
+              <h2 id="trip-title"></h2>
+              <p id="trip-meta"></p>
+            </div>
+            <button id="delete-trip-btn" class="danger">Delete Trip</button>
+          </div>
+
+          <section class="card">
+            <h3>Add itinerary item</h3>
+            <form id="item-form" class="form-grid">
+              <label>
+                Date
+                <input type="date" id="item-date" required />
+              </label>
+              <label>
+                Time
+                <input type="time" id="item-time" />
+              </label>
+              <label>
+                Place
+                <input type="text" id="item-place" placeholder="Louvre Museum" required />
+              </label>
+              <label>
+                Category
+                <select id="item-category">
+                  <option>Food</option>
+                  <option>Sightseeing</option>
+                  <option>Transit</option>
+                  <option>Hotel</option>
+                  <option>Activity</option>
+                </select>
+              </label>
+              <label>
+                Cost (USD)
+                <input type="number" id="item-cost" min="0" step="0.01" placeholder="35" />
+              </label>
+              <label>
+                Notes
+                <input type="text" id="item-notes" placeholder="Pre-book timed entry" />
+              </label>
+              <button class="primary" type="submit">Add Item</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Trip Summary</h3>
+            <div id="trip-summary" class="summary"></div>
+          </section>
+
+          <section class="card">
+            <h3>Itinerary</h3>
+            <div id="itinerary-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="trip-dialog">
+      <form method="dialog" id="trip-form" class="dialog-form">
+        <h3>Create Trip</h3>
+        <label>
+          Trip name
+          <input type="text" id="trip-name" placeholder="Paris Adventure" required />
+        </label>
+        <label>
+          Destination
+          <input type="text" id="trip-destination" placeholder="Paris, France" required />
+        </label>
+        <label>
+          Start date
+          <input type="date" id="trip-start" required />
+        </label>
+        <label>
+          End date
+          <input type="date" id="trip-end" required />
+        </label>
+        <menu>
+          <button value="cancel" type="reset">Cancel</button>
+          <button class="primary" value="default" type="submit">Save Trip</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="itinerary-day-template">
+      <article class="day-group">
+        <h4></h4>
+        <ul class="day-items"></ul>
+      </article>
+    </template>
+
+    <template id="itinerary-item-template">
+      <li class="itinerary-item">
+        <div class="item-main">
+          <strong class="item-place"></strong>
+          <span class="item-meta"></span>
+          <p class="item-notes"></p>
+          <a class="map-link" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+        </div>
+        <button class="danger small remove-item">Remove</button>
+      </li>
+    </template>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
